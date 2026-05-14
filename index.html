@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convergência Normativa para Records Minerais — OAIS · ISO 15489 · CRIRSCO/CBRR · AIIM</title>
+<style>
+:root {
+  --verde: #1a8a4a; --verde-esc: #0f5e30; --verde-claro: #3eb872;
+  --azul: #1a73c4; --azul-esc: #0c4a82;
+  --laranja: #E67E22; --amarelo: #FFC83D;
+  --roxo: #8E44AD; --vermelho: #D64545;
+  --bg: #F4F6FA; --bg-card: #FFFFFF;
+  --txt: #16213a; --txt-med: #5a6577; --txt-claro: #94a3b8;
+  --borda: #E1E4E8; --borda-soft: #EEF1F5;
+  --sombra-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --sombra-md: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+  --sombra-lg: 0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, "Segoe UI", Calibri, sans-serif;
+  background: var(--bg); color: var(--txt);
+  font-size: 14.5px; line-height: 1.55;
+}
+
+/* ============ HEADER ============ */
+header.topbar {
+  background: linear-gradient(95deg, #06091a 0%, #0e1530 50%, #142046 100%);
+  color: white; padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px solid var(--verde);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+header.topbar .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+header.topbar .brand h1 span.mt { color: var(--amarelo); font-weight: 800; letter-spacing: 1px; }
+header.topbar .brand .sub { font-size: 11px; color: #97a3bd; margin-top: 2px; }
+header.topbar nav a {
+  color: #e2e8f0; text-decoration: none; font-size: 12px;
+  margin-left: 4px; padding: 6px 11px; border-radius: 5px;
+  transition: background 0.15s, color 0.15s;
+  font-weight: 500;
+}
+header.topbar nav a:hover { background: rgba(255,255,255,0.08); color: var(--amarelo); }
+
+/* ============ HERO ============ */
+.hero {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(26,138,74,0.20) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(255,200,61,0.10) 0%, transparent 40%),
+    linear-gradient(135deg, #0a0e1a 0%, #1a1f36 60%, #0d1322 100%);
+  color: white; padding: 70px 28px 90px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none;
+}
+.hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+.hero .eyebrow {
+  display: inline-block; background: rgba(26,138,74,0.20);
+  border: 1px solid var(--verde-claro); color: var(--verde-claro);
+  padding: 5px 13px; border-radius: 999px; font-size: 11px;
+  letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700;
+  margin-bottom: 22px;
+}
+.hero h2 {
+  font-size: 44px; font-weight: 800; line-height: 1.08;
+  letter-spacing: -1px; margin-bottom: 16px;
+}
+.hero h2 .accent { color: var(--verde-claro); }
+.hero h2 .accent-y { color: var(--amarelo); }
+.hero .lede {
+  font-size: 17px; color: #c2cad8; max-width: 820px;
+  line-height: 1.6; margin-bottom: 28px;
+}
+.hero .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.hero .badge {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 9px 14px; border-radius: 8px; font-size: 12px;
+  color: #d0d7e3; backdrop-filter: blur(4px);
+}
+.hero .badge strong { color: white; font-weight: 700; }
+.hero .badge.oais { border-color: var(--verde-claro); }
+.hero .badge.iso { border-color: var(--azul); }
+.hero .badge.cri { border-color: var(--amarelo); }
+
+/* ============ SECTIONS ============ */
+section {
+  max-width: 1180px; margin: 0 auto;
+  padding: 64px 28px;
+}
+section.alt { background: white; max-width: 100%; }
+section.alt > .inner { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+section.dark { background: #0d1322; color: #e2e8f0; max-width: 100%; }
+section.dark > .inner { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+.section-eyebrow {
+  font-size: 11px; letter-spacing: 1.5px; color: var(--verde);
+  text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
+}
+section.dark .section-eyebrow { color: var(--verde-claro); }
+
+.section-title {
+  font-size: 30px; font-weight: 800; letter-spacing: -0.5px;
+  margin-bottom: 12px; color: var(--txt);
+}
+section.dark .section-title { color: white; }
+.section-sub {
+  font-size: 16px; color: var(--txt-med); max-width: 840px;
+  line-height: 1.6; margin-bottom: 36px;
+}
+section.dark .section-sub { color: #a0acc4; }
+
+/* ============ MANIFESTO ============ */
+.manifesto-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+.manifesto-card {
+  background: white; border-radius: 12px; padding: 22px;
+  border: 1px solid var(--borda); border-top: 4px solid var(--verde);
+  box-shadow: var(--sombra-sm);
+  transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+  position: relative;
+}
+.manifesto-card:hover {
+  transform: translateY(-3px); box-shadow: var(--sombra-md);
+}
+.manifesto-card .num {
+  position: absolute; top: -12px; right: 18px;
+  background: var(--verde); color: white;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px;
+  box-shadow: var(--sombra-sm);
+}
+.manifesto-card.r { border-top-color: var(--vermelho); }
+.manifesto-card.r .num { background: var(--vermelho); }
+.manifesto-card.o { border-top-color: var(--laranja); }
+.manifesto-card.o .num { background: var(--laranja); }
+.manifesto-card.b { border-top-color: var(--azul); }
+.manifesto-card.b .num { background: var(--azul); }
+.manifesto-card.p { border-top-color: var(--roxo); }
+.manifesto-card.p .num { background: var(--roxo); }
+.manifesto-card h4 {
+  font-size: 15px; font-weight: 700; margin-bottom: 10px;
+  color: var(--txt); padding-right: 30px;
+}
+.manifesto-card p { font-size: 13.5px; color: var(--txt-med); line-height: 1.55; }
+.manifesto-card .footer-tag {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed var(--borda);
+  font-size: 11px; color: var(--txt-claro);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* ============ LINHAGEM NORMATIVA ============ */
+.linhagem {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin-top: 8px;
+}
+.linhagem-col {
+  background: white; border-radius: 12px; padding: 24px;
+  border: 1px solid var(--borda); box-shadow: var(--sombra-sm);
+  border-top: 5px solid var(--verde);
+}
+.linhagem-col.iso { border-top-color: var(--azul); }
+.linhagem-col.aiim { border-top-color: var(--roxo); }
+.linhagem-col h4 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--verde-esc); font-weight: 800; margin-bottom: 6px;
+}
+.linhagem-col.iso h4 { color: var(--azul-esc); }
+.linhagem-col.aiim h4 { color: var(--roxo); }
+.linhagem-col h5 { font-size: 18px; color: var(--txt); margin-bottom: 14px; line-height: 1.3; }
+.linhagem-col .timeline {
+  list-style: none; padding: 0; position: relative;
+}
+.linhagem-col .timeline::before {
+  content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--borda);
+}
+.linhagem-col .timeline li {
+  position: relative; padding: 8px 0 8px 26px;
+  font-size: 13px; color: var(--txt); line-height: 1.45;
+}
+.linhagem-col .timeline li::before {
+  content: ""; position: absolute; left: 4px; top: 14px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--verde); box-shadow: 0 0 0 3px white;
+}
+.linhagem-col.iso .timeline li::before { background: var(--azul); }
+.linhagem-col.aiim .timeline li::before { background: var(--roxo); }
+.linhagem-col .timeline li strong { color: var(--txt); display: block; font-size: 13.5px; }
+.linhagem-col .timeline li span { color: var(--txt-med); font-size: 12.5px; }
+
+/* ============ CROSSWALK TABLE ============ */
+.crosswalk-wrap { overflow-x: auto; }
+.crosswalk {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  background: white; border: 1px solid var(--borda); border-radius: 10px;
+  overflow: hidden; box-shadow: var(--sombra-md);
+  font-size: 13px; min-width: 940px;
+}
+.crosswalk thead th {
+  background: linear-gradient(180deg, #1a2547 0%, #0e1530 100%);
+  color: white; padding: 14px 12px; text-align: left;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.4px; text-transform: uppercase;
+}
+.crosswalk thead th:first-child { width: 16%; }
+.crosswalk tbody td {
+  padding: 13px 12px; border-top: 1px solid var(--borda-soft);
+  vertical-align: top;
+}
+.crosswalk tbody tr:nth-child(even) { background: #fafbfc; }
+.crosswalk tbody tr:hover { background: #f0f7f3; }
+.crosswalk td.oais { color: var(--verde-esc); font-weight: 600; }
+.crosswalk td.iso { color: var(--azul-esc); font-weight: 600; }
+.crosswalk td.crirsco { color: #b8860b; font-weight: 600; }
+.crosswalk td.aiim { color: var(--roxo); font-weight: 600; }
+.crosswalk td.dim {
+  font-weight: 700; color: var(--txt);
+  border-left: 4px solid var(--amarelo);
+}
+
+/* ============ PIRAMIDE ============ */
+.piramide-wrap {
+  background: white; border: 1px solid var(--borda); border-radius: 14px;
+  padding: 40px; box-shadow: var(--sombra-md);
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
+}
+.piramide {
+  display: flex; flex-direction: column; gap: 4px; align-items: center;
+}
+.piramide .layer {
+  width: 100%; padding: 14px; text-align: center;
+  color: white; font-weight: 600; font-size: 13px;
+  border-radius: 6px; box-shadow: var(--sombra-sm);
+  transition: transform 0.2s; cursor: default;
+}
+.piramide .layer:hover { transform: scale(1.02); }
+.piramide .l1 { width: 35%; background: var(--vermelho); }
+.piramide .l2 { width: 50%; background: var(--laranja); }
+.piramide .l3 { width: 65%; background: var(--amarelo); color: var(--txt); }
+.piramide .l4 { width: 80%; background: var(--verde-claro); }
+.piramide .l5 { width: 100%; background: var(--azul); }
+.piramide .layer .layer-num {
+  display: inline-block; width: 22px; height: 22px;
+  background: rgba(255,255,255,0.25); border-radius: 50%;
+  font-size: 11px; line-height: 22px; font-weight: 800;
+  margin-right: 6px; vertical-align: middle;
+}
+.piramide-info h4 { font-size: 18px; margin-bottom: 12px; color: var(--txt); }
+.piramide-info p { color: var(--txt-med); font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+.piramide-info .quote {
+  background: #f7fafd; border-left: 4px solid var(--azul);
+  padding: 14px 16px; font-style: italic; color: var(--txt);
+  font-size: 13.5px; border-radius: 0 6px 6px 0;
+}
+
+/* ============ OAIS ANATOMY ============ */
+.oais {
+  background: linear-gradient(135deg, #f4faf6 0%, #ffffff 60%);
+  border: 1px solid var(--borda); border-radius: 14px;
+  padding: 36px; box-shadow: var(--sombra-md);
+}
+.oais-flow {
+  display: grid; grid-template-columns: 1fr auto 1.4fr auto 1fr;
+  gap: 14px; align-items: center; margin-bottom: 32px;
+}
+.oais-actor {
+  text-align: center; padding: 18px 14px;
+  background: white; border-radius: 10px; border: 2px solid var(--verde);
+  font-weight: 700; color: var(--verde-esc);
+  box-shadow: var(--sombra-sm);
+}
+.oais-actor .lab { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--txt-med); margin-bottom: 4px; font-weight: 600;}
+.oais-actor .nm { font-size: 16px; }
+.oais-actor .sub { font-size: 12px; color: var(--txt-med); font-weight: 500; margin-top: 4px;}
+.oais-arch {
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-esc) 100%);
+  color: white; padding: 22px; border-radius: 10px;
+  border: 2px solid var(--verde-esc);
+  box-shadow: var(--sombra-md);
+}
+.oais-arch .ttl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.8); margin-bottom: 6px; font-weight: 600;}
+.oais-arch .nm { font-size: 18px; font-weight: 800; margin-bottom: 6px;}
+.oais-arch .sub { font-size: 12px; color: rgba(255,255,255,0.92); }
+.oais-arrow {
+  font-size: 20px; color: var(--verde); font-weight: 800;
+  text-align: center;
+}
+.oais-arrow .pkg {
+  display: block; font-size: 11px; color: var(--verde-esc);
+  font-weight: 800; margin-top: -2px;
+  background: rgba(26,138,74,0.10); padding: 3px 8px;
+  border-radius: 4px; letter-spacing: 0.3px;
+}
+
+.oais-functions {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--borda);
+  background: white; margin-bottom: 28px;
+}
+.oais-fn {
+  padding: 16px 12px; text-align: center;
+  border-right: 1px solid var(--borda-soft);
+  transition: background 0.15s;
+}
+.oais-fn:last-child { border-right: none; }
+.oais-fn:hover { background: #f7fafd; }
+.oais-fn .ic {
+  width: 40px; height: 40px; margin: 0 auto 8px;
+  background: linear-gradient(135deg, var(--azul-esc), var(--azul));
+  border-radius: 10px; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px;
+}
+.oais-fn h6 {
+  font-size: 12px; font-weight: 700; color: var(--txt);
+  text-transform: uppercase; letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+.oais-fn p { font-size: 11.5px; color: var(--txt-med); line-height: 1.4; }
+
+.oais-pdi {
+  background: white; border-radius: 10px; padding: 20px;
+  border: 1px solid var(--borda);
+}
+.oais-pdi h4 {
+  font-size: 14px; font-weight: 700; margin-bottom: 6px;
+  color: var(--verde-esc); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.oais-pdi .desc { font-size: 13px; color: var(--txt-med); margin-bottom: 14px; line-height: 1.55; }
+.oais-pdi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.pdi-item {
+  background: #f7fafd; padding: 12px; border-radius: 7px;
+  border-left: 3px solid var(--verde);
+}
+.pdi-item h5 { font-size: 12.5px; color: var(--verde-esc); font-weight: 800; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;}
+.pdi-item p { font-size: 12px; color: var(--txt-med); line-height: 1.45; }
+
+/* ============ AIIM LIFECYCLE ============ */
+.lifecycle {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+  background: white; border-radius: 14px; overflow: hidden;
+  box-shadow: var(--sombra-md); border: 1px solid var(--borda);
+}
+.lifecycle .stage {
+  padding: 24px 16px; text-align: center;
+  background: white; border-right: 1px solid var(--borda-soft);
+  position: relative;
+  transition: background 0.2s;
+}
+.lifecycle .stage:last-child { border-right: none; }
+.lifecycle .stage:hover { background: #f7fafd; }
+.lifecycle .stage .icon {
+  width: 50px; height: 50px; margin: 0 auto 10px;
+  background: linear-gradient(135deg, var(--verde-claro), var(--verde-esc));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 22px; font-weight: 800;
+}
+.lifecycle .stage h5 {
+  font-size: 13px; font-weight: 700; color: var(--txt);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.lifecycle .stage .stage-mineral {
+  font-size: 12px; color: var(--azul-esc); font-weight: 600;
+  margin-bottom: 8px;
+}
+.lifecycle .stage .stage-iso {
+  font-size: 11px; color: var(--txt-med);
+  background: #f0f7f3; padding: 6px 8px; border-radius: 4px;
+  border-left: 3px solid var(--verde);
+  text-align: left; line-height: 1.4;
+}
+
+/* ============ GAP ============ */
+.gap-grid {
+  display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; align-items: stretch;
+}
+.gap-col {
+  padding: 22px; border-radius: 10px;
+  background: white; border: 1px solid var(--borda);
+  box-shadow: var(--sombra-sm);
+}
+.gap-col h4 {
+  font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--borda);
+  display: flex; align-items: center; gap: 8px;
+}
+.gap-col.cbrr h4 { color: #8B6F0E; border-bottom-color: var(--amarelo); }
+.gap-col.iso h4 { color: var(--verde-esc); border-bottom-color: var(--verde); }
+.gap-col h4 .pill {
+  background: var(--amarelo); color: var(--txt); padding: 3px 8px;
+  border-radius: 4px; font-size: 10px; letter-spacing: 0.3px;
+  margin-left: auto; font-weight: 700;
+}
+.gap-col.iso h4 .pill { background: var(--verde); color: white; }
+.gap-col ul { list-style: none; padding: 0; }
+.gap-col li {
+  padding: 10px 0 10px 24px; position: relative;
+  font-size: 13.5px; color: var(--txt); line-height: 1.5;
+  border-bottom: 1px dashed var(--borda-soft);
+}
+.gap-col li:last-child { border-bottom: none; }
+.gap-col li::before {
+  position: absolute; left: 0; top: 11px;
+  font-weight: 800; font-size: 14px;
+}
+.gap-col.cbrr li::before { content: "✓"; color: var(--amarelo); }
+.gap-col.cbrr li.gap::before { content: "✗"; color: var(--vermelho); }
+.gap-col.cbrr li.gap { color: var(--vermelho); }
+.gap-col.iso li::before { content: "✓"; color: var(--verde); }
+.gap-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--verde); font-size: 28px;
+}
+
+/* ============ FALHAS ============ */
+.falhas-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+.falha {
+  background: white; border-radius: 10px; padding: 20px;
+  border: 1px solid var(--borda); border-left: 5px solid var(--vermelho);
+  box-shadow: var(--sombra-sm); transition: transform 0.2s, box-shadow 0.2s;
+}
+.falha:hover { transform: translateY(-2px); box-shadow: var(--sombra-md); }
+.falha .header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.falha .header h5 {
+  font-size: 16px; color: var(--txt); font-weight: 700;
+}
+.falha .header .yr {
+  font-size: 11px; color: var(--vermelho); font-weight: 700;
+  background: #fee; padding: 3px 8px; border-radius: 4px;
+}
+.falha .what {
+  font-size: 12.5px; color: var(--txt-med); font-style: italic;
+  margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--borda);
+}
+.falha .records-issue {
+  font-size: 13px; color: var(--txt);
+  background: #fef9e8; padding: 10px 12px; border-radius: 6px;
+  border-left: 3px solid var(--amarelo);
+}
+.falha .records-issue strong { color: var(--vermelho); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.falha .norm-tag {
+  display: inline-block; margin-top: 8px;
+  font-size: 10.5px; padding: 3px 8px; border-radius: 3px;
+  background: var(--verde-esc); color: white;
+  letter-spacing: 0.3px; font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ============ ROADMAP ============ */
+.roadmap {
+  position: relative; padding-left: 30px;
+}
+.roadmap::before {
+  content: ""; position: absolute; left: 12px; top: 8px; bottom: 8px;
+  width: 3px; background: linear-gradient(180deg, var(--verde) 0%, var(--azul) 100%);
+  border-radius: 2px;
+}
+.roadmap-step {
+  position: relative; margin-bottom: 22px; padding-left: 20px;
+  background: white; border-radius: 10px; padding: 18px 22px 18px 28px;
+  box-shadow: var(--sombra-sm); border: 1px solid var(--borda);
+}
+.roadmap-step::before {
+  content: attr(data-n); position: absolute; left: -22px; top: 18px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--verde); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px;
+  box-shadow: 0 0 0 4px var(--bg), var(--sombra-sm);
+}
+.roadmap-step h4 { font-size: 15px; color: var(--txt); margin-bottom: 6px; }
+.roadmap-step .when {
+  font-size: 11px; color: var(--verde); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.roadmap-step p { font-size: 13.5px; color: var(--txt-med); margin-top: 8px; line-height: 1.55; }
+.roadmap-step .deliv {
+  margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+}
+.roadmap-step .deliv span {
+  background: #f0f7f3; color: var(--verde-esc);
+  padding: 4px 9px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  border: 1px solid #d4ebde;
+}
+
+/* ============ RACI ============ */
+.raci {
+  width: 100%; border-collapse: collapse;
+  background: white; border-radius: 10px; overflow: hidden;
+  box-shadow: var(--sombra-md); font-size: 13px;
+}
+.raci th, .raci td {
+  padding: 11px; border: 1px solid var(--borda-soft); text-align: center;
+}
+.raci th {
+  background: #1a2547; color: white;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.raci th:first-child { text-align: left; padding-left: 16px; }
+.raci td:first-child { text-align: left; padding-left: 16px; font-weight: 600; color: var(--txt); }
+.raci tbody tr:nth-child(even) { background: #fafbfc; }
+.raci .R { background: var(--vermelho); color: white; font-weight: 800; border-radius: 4px; padding: 4px 10px; }
+.raci .A { background: var(--azul); color: white; font-weight: 800; border-radius: 4px; padding: 4px 10px; }
+.raci .C { background: var(--amarelo); color: var(--txt); font-weight: 800; border-radius: 4px; padding: 4px 10px; }
+.raci .I { background: #cbd5e0; color: var(--txt); font-weight: 700; border-radius: 4px; padding: 4px 10px; }
+.raci-legend { margin-top: 14px; display: flex; gap: 18px; font-size: 12px; color: var(--txt-med); flex-wrap: wrap; }
+.raci-legend span strong { color: var(--txt); }
+
+/* ============ KPI ============ */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-left: 4px solid var(--verde-claro);
+  padding: 18px 20px; border-radius: 10px;
+}
+.kpi .v { font-size: 28px; font-weight: 800; color: var(--verde-claro); margin-bottom: 4px; }
+.kpi .v.r { color: var(--vermelho); }
+.kpi .v.y { color: var(--amarelo); }
+.kpi .v.b { color: #5fb7ff; }
+.kpi .l { font-size: 12px; color: #a0acc4; line-height: 1.45; }
+
+/* ============ AUTHOR / CTA ============ */
+.author-block {
+  background: linear-gradient(120deg, var(--verde-esc) 0%, var(--verde) 50%, var(--verde-claro) 100%);
+  color: white; padding: 50px 36px;
+  border-radius: 16px; margin: 0 28px; box-shadow: var(--sombra-lg);
+  max-width: 1180px; margin-left: auto; margin-right: auto;
+  display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: center;
+}
+.author-block h3 { font-size: 26px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+.author-block p { font-size: 15px; line-height: 1.6; opacity: 0.95; margin-bottom: 14px; }
+.author-block .contact-card {
+  background: rgba(255,255,255,0.10); padding: 22px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(6px);
+}
+.author-block .contact-card .lab {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
+  opacity: 0.8; margin-bottom: 4px; font-weight: 600;
+}
+.author-block .contact-card .val { font-size: 14px; margin-bottom: 14px; font-weight: 600; }
+.author-block .contact-card .val:last-child { margin-bottom: 0; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: #050813; color: #94a3b8;
+  padding: 28px; text-align: center;
+  font-size: 12.5px;
+  border-top: 3px solid var(--verde);
+}
+footer strong { color: white; }
+footer a { color: var(--verde-claro); text-decoration: none; }
+footer .legal { display: block; margin-top: 8px; opacity: 0.6; font-size: 11px; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 980px) {
+  .piramide-wrap { grid-template-columns: 1fr; }
+  .lifecycle { grid-template-columns: repeat(2, 1fr); }
+  .oais-functions { grid-template-columns: repeat(2, 1fr); }
+  .gap-grid { grid-template-columns: 1fr; }
+  .gap-arrow { transform: rotate(90deg); padding: 12px 0; }
+  .linhagem { grid-template-columns: 1fr; }
+  .author-block { grid-template-columns: 1fr; }
+  .oais-flow { grid-template-columns: 1fr; }
+  .oais-arrow { transform: rotate(90deg); padding: 8px 0; }
+  .hero h2 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="brand">
+    <h1><span class="mt">MANDINGTECH</span> · Convergência Normativa para Records Minerais</h1>
+    <div class="sub">OAIS · ISO 14721 · ISO 15489 · CRIRSCO/CBRR · AIIM IIM · CONARQ</div>
+  </div>
+  <nav>
+    <a href="#manifesto">Urgência</a>
+    <a href="#linhagem">Linhagem</a>
+    <a href="#crosswalk">Crosswalk</a>
+    <a href="#piramide">Pirâmide</a>
+    <a href="#oais">OAIS</a>
+    <a href="#lifecycle">AIIM</a>
+    <a href="#gap">Gap</a>
+    <a href="#falhas">Casos</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Position Paper · MandingTech · Maio 2026</span>
+    <h2>
+      Toda declaração mineral é, antes de tudo, <span class="accent">um record corporativo</span>.<br>
+      E a evidência que a sustenta precisa <span class="accent-y">sobreviver décadas</span><br>
+      em formatos que ainda não foram inventados.
+    </h2>
+    <p class="lede">
+      O <strong>CRIRSCO</strong> (e a sua versão brasileira, <strong>CBRR</strong>) prescreve
+      <em>quem</em> pode declarar reservas e <em>o que</em> declarar. Mas é silente sobre
+      <em>como preservar a cadeia de evidência</em> — autenticidade, integridade, custódia,
+      metadado, retenção, recuperação e — a camada mais profunda — <strong>preservação digital
+      de longo prazo</strong>. Esse vácuo é exatamente o que o <strong>OAIS / ISO 14721</strong>
+      (modelo concebido pelo <strong>CCSDS</strong> para arquivos espaciais), a família
+      <strong>ISO 15489</strong> (records management), as recomendações do
+      <strong>CONARQ</strong> e o framework <strong>AIIM IIM</strong> resolvem há décadas
+      em outras indústrias. A mineração precisa adotá-los — em convergência — agora.
+    </p>
+    <div class="badges">
+      <div class="badge oais"><strong>OAIS · ISO 14721:2025</strong> · Open Archival Information System (CCSDS)</div>
+      <div class="badge oais"><strong>ISO 14721:2003 / 2012 / 2025</strong> · evolução do modelo OAIS</div>
+      <div class="badge iso"><strong>ISO 15489-1:2016</strong> · Records management — concepts and principles</div>
+      <div class="badge iso"><strong>ISO 23081-1:2017</strong> · Metadata for records</div>
+      <div class="badge iso"><strong>ISO 30300:2020</strong> · Management systems for records</div>
+      <div class="badge cri"><strong>CRIRSCO Template (2019)</strong> · International Reporting Template</div>
+      <div class="badge cri"><strong>CBRR (Brasil)</strong> · Guia para Declaração de Recursos e Reservas</div>
+      <div class="badge"><strong>CONARQ</strong> · Resoluções Conselho Nacional de Arquivos (Brasil)</div>
+      <div class="badge"><strong>AIIM IIM</strong> · Capture · Manage · Engage · Automate · Deliver · Preserve</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO DA URGENCIA ============ -->
+<section id="manifesto">
+  <div class="section-eyebrow">§ 1 · Manifesto da Urgência</div>
+  <h3 class="section-title">Sete forças tornam a convergência inadiável</h3>
+  <p class="section-sub">
+    A maioria das empresas de mineração trata a declaração de reservas como um produto
+    <em>terminal</em> — entrega-se o relatório anual, fecham-se as planilhas, esquece-se a
+    cadeia de evidência. Sete vetores em curso simultâneo expõem a fragilidade desse modelo
+    e justificam por que a adequação aos padrões de records management e preservação digital
+    não pode esperar mais um ciclo.
+  </p>
+
+  <div class="manifesto-grid">
+    <div class="manifesto-card r">
+      <div class="num">1</div>
+      <h4>Risco litigioso radicalizado pós-Brumadinho/Mariana</h4>
+      <p>Em qualquer disputa civil, criminal ou regulatória subsequente a um evento de mineração,
+      <strong>o que vale é o registro</strong> — quem assinou, quando, com base em qual dado bruto,
+      preservado em qual sistema, em qual formato. Sem cadeia de custódia ISO-compliant e sem
+      arquivo OAIS-conforme, a defesa técnica desaba.</p>
+      <div class="footer-tag">Driver jurídico</div>
+    </div>
+
+    <div class="manifesto-card o">
+      <div class="num">2</div>
+      <h4>Compressão do ciclo de divulgação</h4>
+      <p>SEC SK-1300, ASX, TSX e ANM exigem declarações cada vez mais frequentes e auditáveis.
+      O <strong>volume e a velocidade</strong> tornaram impraticável reconstruir manualmente a
+      proveniência a cada divulgação. Sem governança documental, a Pessoa Qualificada entrega
+      no escuro.</p>
+      <div class="footer-tag">Driver regulatório</div>
+    </div>
+
+    <div class="manifesto-card b">
+      <div class="num">3</div>
+      <h4>Due diligence de M&amp;A radicalizada</h4>
+      <p>Compradores institucionais (majors, fundos, off-takers) hoje pedem <strong>data room
+      auditado</strong> com rastreabilidade de cada ponto do bloco modelado até o assay primário.
+      Ativos sem trilha auditável sofrem desconto agressivo ou simplesmente não fecham.</p>
+      <div class="footer-tag">Driver transacional</div>
+    </div>
+
+    <div class="manifesto-card p">
+      <div class="num">4</div>
+      <h4>Sucessão da Pessoa Qualificada</h4>
+      <p>O CP que assinou a declaração se aposenta, muda de empresa, falece. <strong>O record
+      precisa sobreviver à pessoa.</strong> ISO 15489 exige plano de retenção de longo prazo;
+      OAIS prescreve o modelo conceitual para que a evidência permaneça interpretável décadas
+      depois — algo que CRIRSCO assume sem nunca prescrever.</p>
+      <div class="footer-tag">Driver de continuidade</div>
+    </div>
+
+    <div class="manifesto-card">
+      <div class="num">5</div>
+      <h4>Prontidão para IA, gêmeos digitais e modelagem 4D</h4>
+      <p>Nenhum modelo de IA aprende sobre <strong>arquivo órfão</strong>. Sem metadado padronizado
+      (ISO 23081), sem taxonomia única, sem custódia, sem preservação OAIS, o pacote técnico vira
+      chumbo na esteira de qualquer iniciativa de gêmeo digital exploratório ou de mineração de
+      dados de campanhas históricas.</p>
+      <div class="footer-tag">Driver tecnológico</div>
+    </div>
+
+    <div class="manifesto-card o">
+      <div class="num">6</div>
+      <h4>ESG, transparência e CFEM</h4>
+      <p>Investidores ESG e reguladores cobram cada vez mais explicação sobre <strong>como</strong> a
+      empresa chegou ao número declarado. CFEM auditável depende de produção auditável, que
+      depende de reserva auditável, que depende do <strong>record auditável e preservado</strong>.</p>
+      <div class="footer-tag">Driver reputacional</div>
+    </div>
+
+    <div class="manifesto-card r">
+      <div class="num">7</div>
+      <h4>Erosão silenciosa dos arquivos legados</h4>
+      <p>Drives compartilhados de 1990-2010 estão se tornando <strong>ilegíveis</strong>: formatos
+      proprietários extintos (DWG antigo, formatos de software descontinuado), mídia degradada,
+      autores não localizáveis. Sem ação OAIS de preservação digital ativa (migração, refresh,
+      emulação), perde-se o histórico exploratório que justifica conservadorismo de reserva e
+      preserva o valor patrimonial intangível.</p>
+      <div class="footer-tag">Driver patrimonial</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINHAGEM NORMATIVA ============ -->
+<section class="alt" id="linhagem">
+  <div class="inner">
+    <div class="section-eyebrow">§ 2 · Linhagem Normativa</div>
+    <h3 class="section-title">As três linhagens que se encontram no record mineral</h3>
+    <p class="section-sub">
+      A convergência proposta não é invenção — é a reconciliação de <strong>três tradições
+      maduras</strong>: a preservação digital de longo prazo (com origem na NASA e nas missões
+      espaciais), a gestão de records (com origem nos arquivos públicos), e a gestão inteligente
+      de informação (com origem na transformação digital corporativa). Cada uma traz décadas de
+      doutrina aplicável ao desafio mineral.
+    </p>
+
+    <div class="linhagem">
+      <div class="linhagem-col">
+        <h4>Preservação Digital</h4>
+        <h5>Da NASA aos arquivos brasileiros</h5>
+        <ul class="timeline">
+          <li><strong>1995-2002 · CCSDS</strong><span>Consultative Committee for Space Data Systems (NASA, ESA, JAXA, agências espaciais) desenvolve o modelo OAIS para arquivos de longuíssimo prazo de dados de missão.</span></li>
+          <li><strong>2003 · ISO 14721:2003</strong><span>Primeira edição internacional do OAIS Reference Model — Open Archival Information System.</span></li>
+          <li><strong>2012 · ISO 14721:2012</strong><span>Segunda edição — refinamento de pacotes (SIP/AIP/DIP) e funções.</span></li>
+          <li><strong>2025 · ISO 14721:2025</strong><span>Edição vigente — incorpora aprendizados de duas décadas de implementações em arquivos nacionais, bibliotecas, museus e dados científicos.</span></li>
+          <li><strong>CONARQ (Brasil)</strong><span>Conselho Nacional de Arquivos publica resoluções (43/2015 e seguintes) e diretrizes que adotam OAIS como referência mandatória para preservação digital no setor público brasileiro.</span></li>
+        </ul>
+      </div>
+
+      <div class="linhagem-col iso">
+        <h4>Records Management</h4>
+        <h5>Dos arquivos corporativos à norma global</h5>
+        <ul class="timeline">
+          <li><strong>2001 · ISO 15489:2001</strong><span>Primeira edição internacional inspirada na AS 4390 australiana — define records management como disciplina formal.</span></li>
+          <li><strong>2016 · ISO 15489-1:2016</strong><span>Edição vigente — concepts and principles. Define autenticidade, integridade, confiabilidade, usabilidade.</span></li>
+          <li><strong>2017 · ISO 23081-1/2/3</strong><span>Família de metadado para records — conjunto mínimo de identidade, descrição, evento, mandato, relacionamento, agente.</span></li>
+          <li><strong>2020 · ISO 30300/30301</strong><span>Management systems for records — leva o tema ao nível de sistema de gestão certificável.</span></li>
+          <li><strong>e-ARQ Brasil · MoReq2010</strong><span>Adaptações nacional/europeia que materializam a ISO 15489 em requisitos funcionais para sistemas de gestão arquivística.</span></li>
+        </ul>
+      </div>
+
+      <div class="linhagem-col aiim">
+        <h4>Information Management</h4>
+        <h5>Da gestão de conteúdo à inteligência de informação</h5>
+        <ul class="timeline">
+          <li><strong>1943 · AIIM</strong><span>Fundada como Association for Information and Image Management — autoridade global em gestão de conteúdo desde a era do microfilme.</span></li>
+          <li><strong>2000s · ECM</strong><span>Enterprise Content Management como disciplina — repositórios corporativos, workflows, captura.</span></li>
+          <li><strong>2017+ · IIM</strong><span>AIIM rebatiza a disciplina como Intelligent Information Management — ciclo de seis estágios: Capture · Manage · Engage · Automate · Deliver · Preserve.</span></li>
+          <li><strong>ARMA International</strong><span>Records management profissional — Generally Accepted Recordkeeping Principles (GARP) — complementa a leitura corporativa.</span></li>
+          <li><strong>Convergência atual</strong><span>AIIM IIM hoje é a leitura "operacional" mais difundida no mercado — ela mapeia naturalmente sobre OAIS (no estágio Preserve) e sobre ISO 15489 (em todos os outros).</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CROSSWALK ============ -->
+<section id="crosswalk">
+  <div class="section-eyebrow">§ 3 · Crosswalk Normativo</div>
+  <h3 class="section-title">Onde OAIS, ISO 15489, CRIRSCO/CBRR e AIIM se encontram</h3>
+  <p class="section-sub">
+    Mapa de equivalência entre as <strong>dimensões fundamentais</strong> do tratamento da
+    informação e os quatro corpos normativos centrais. A leitura horizontal mostra que os
+    quatro frameworks dizem coisas <strong>complementares — não concorrentes</strong>
+    sobre o mesmo objeto: a confiabilidade da declaração mineral.
+  </p>
+
+  <div class="crosswalk-wrap">
+    <table class="crosswalk">
+      <thead>
+        <tr>
+          <th>Dimensão</th>
+          <th>OAIS · ISO 14721</th>
+          <th>ISO 15489 / 23081</th>
+          <th>CRIRSCO / CBRR</th>
+          <th>AIIM IIM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim">Autenticidade</td>
+          <td class="oais">Provenance dentro da PDI — registra quem produziu o objeto digital e a cadeia de modificações</td>
+          <td class="iso">Records "criados e mantidos por agente identificado e autorizado, no momento da transação" (§5.2.2.1)</td>
+          <td class="crirsco">A declaração precisa ser assinada por uma <em>Competent / Qualified Person</em> identificada</td>
+          <td class="aiim">Captura com identidade digital verificável e metadados de origem</td>
+        </tr>
+        <tr>
+          <td class="dim">Integridade (fixity)</td>
+          <td class="oais">Fixity Information dentro da PDI — checksums, hashes, mecanismos de detecção de alteração</td>
+          <td class="iso">Records "completos e inalterados" desde a criação; alterações documentadas (§5.2.2.3)</td>
+          <td class="crirsco">Dado primário não pode ser modificado sem trilha; revisões justificadas</td>
+          <td class="aiim">Versionamento, hash, write-once em camada de preservação</td>
+        </tr>
+        <tr>
+          <td class="dim">Confiabilidade</td>
+          <td class="oais">Designated Community e Representation Information garantem que o objeto continua interpretável</td>
+          <td class="iso">Conteúdo representa fielmente a transação que documenta (§5.2.2.2)</td>
+          <td class="crirsco">Princípio da <strong>Materialidade</strong>: o reportado representa fielmente o conhecimento técnico</td>
+          <td class="aiim">Single source of truth · curadoria editorial · validação de qualidade</td>
+        </tr>
+        <tr>
+          <td class="dim">Usabilidade</td>
+          <td class="oais">Função Access — entrega de DIPs para a Designated Community</td>
+          <td class="iso">Record pode ser localizado, recuperado, apresentado e interpretado (§5.2.2.4)</td>
+          <td class="crirsco">Princípio da <strong>Transparência</strong>: leitor deve entender base, premissas e limitações</td>
+          <td class="aiim">Search, discovery, dashboards, APIs de consumo</td>
+        </tr>
+        <tr>
+          <td class="dim">Metadado</td>
+          <td class="oais">PDI completa: Reference, Provenance, Context, Fixity, Access Rights + Representation Information</td>
+          <td class="iso">ISO 23081-1: identidade, descrição, evento, mandato, relacionamento, agente</td>
+          <td class="crirsco">Tabela 1 do template (drilling, sampling, QA/QC, modificadores) — implícita como metadado</td>
+          <td class="aiim">Taxonomy · auto-classification · enriched metadata</td>
+        </tr>
+        <tr>
+          <td class="dim">Custódia</td>
+          <td class="oais">Função Administration + Producer-Archive Interface — cadeia formal de transferência</td>
+          <td class="iso">Cadeia de responsabilidade documentada do berço ao descarte (§5.4)</td>
+          <td class="crirsco">Implícito no princípio da <strong>Competência</strong>; raramente explicitado em norma</td>
+          <td class="aiim">Workflow de aprovação · roles · permissões granulares</td>
+        </tr>
+        <tr>
+          <td class="dim">Retenção</td>
+          <td class="oais">Função Preservation Planning — decisões formais de retenção, migração ou disposição</td>
+          <td class="iso">Disposition schedule por categoria (manter / transferir / descartar) (§9.2)</td>
+          <td class="crirsco">Silente — assume preservação indefinida pela empresa</td>
+          <td class="aiim">Records lifecycle · legal hold · sunset policies</td>
+        </tr>
+        <tr>
+          <td class="dim">Preservação digital de longo prazo</td>
+          <td class="oais"><strong>Núcleo do modelo</strong> — funções Archival Storage + Preservation Planning + estratégias de migração e emulação</td>
+          <td class="iso">Migração de formato, refresh de mídia, emulação para records de longo prazo (§9.7) — referencia OAIS</td>
+          <td class="crirsco">Silente</td>
+          <td class="aiim">PRESERVE como pilar do framework · OAIS-aligned</td>
+        </tr>
+        <tr>
+          <td class="dim">Auditabilidade</td>
+          <td class="oais">Provenance + logs em todas as funções OAIS — rastreabilidade end-to-end</td>
+          <td class="iso">Log de acesso, alteração, exportação; rastreabilidade end-to-end</td>
+          <td class="crirsco">Implícito no JORC/CBRR Item 1 ("Sampling techniques") via "evidência razoável"</td>
+          <td class="aiim">Audit trail · compliance reporting · e-discovery</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ PIRAMIDE / ANATOMIA ============ -->
+<section class="alt" id="piramide">
+  <div class="inner">
+    <div class="section-eyebrow">§ 4 · Anatomia da Declaração</div>
+    <h3 class="section-title">A pirâmide invertida do CP até o assay primário</h3>
+    <p class="section-sub">
+      Toda declaração pública de reserva é o cume de uma pirâmide invertida de records.
+      Cada camada inferior precisa da anterior — sem governança, qualquer elo quebrado
+      reduz toda a declaração a uma opinião indefensável. E cada elo precisa, individualmente,
+      sobreviver ao tempo conforme prescreve o OAIS.
+    </p>
+
+    <div class="piramide-wrap">
+      <div class="piramide">
+        <div class="layer l1"><span class="layer-num">1</span>Declaração Pública (MRMR · 20-F · ANM · ASX/TSX)</div>
+        <div class="layer l2"><span class="layer-num">2</span>Statement assinado pela Pessoa Qualificada</div>
+        <div class="layer l3"><span class="layer-num">3</span>Modelo de Bloco · Estimativa · Modificadores</div>
+        <div class="layer l4"><span class="layer-num">4</span>Modelo Geológico · Domínios · Variografia</div>
+        <div class="layer l5"><span class="layer-num">5</span>Dados primários: Drilling · Sampling · QA/QC · Assays</div>
+      </div>
+
+      <div class="piramide-info">
+        <h4>Cada camada é um record — e cada record precisa metadado, custódia e preservação.</h4>
+        <p>
+          Quando uma diretoria, um auditor, um investidor ou um juiz pergunta
+          <em>"como vocês chegaram a 1,2 Mt de Cu equivalente"</em>, a resposta defensável
+          precisa descer essa pirâmide até a camada 5 sem soluções de continuidade — e essa
+          descida precisa ser possível <strong>10, 20, 30 anos</strong> depois.
+        </p>
+        <p>
+          Hoje, na maioria das empresas, a base da pirâmide vive em <strong>silos</strong>:
+          assays no LIMS do laboratório, sondagem no acQuire, modelo no Leapfrog, estimativa
+          no Vulcan/Datamine, declaração em Word/Excel e PDFs estáticos. <strong>Nenhum
+          metadado conecta as camadas;</strong> a integração é manual, frágil, desaparece
+          quando o profissional sai e é destruída quando o software é descontinuado.
+        </p>
+        <div class="quote">
+          "Records management is not about IT. It's about whether the organization can
+          prove what it knew, when it knew it, and on what basis it acted."
+          <br><strong style="font-style:normal; display:block; margin-top:6px; color: var(--azul-esc); font-size: 12px;">— ISO 15489-1:2016, prefácio</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OAIS ANATOMY ============ -->
+<section id="oais">
+  <div class="section-eyebrow">§ 5 · OAIS aplicado a records minerais</div>
+  <h3 class="section-title">Anatomia de um arquivo OAIS para o ciclo MRMR</h3>
+  <p class="section-sub">
+    O modelo OAIS (ISO 14721:2025) é a coluna vertebral conceitual da preservação digital.
+    Aplicado ao fluxo de records minerais, ele estrutura três pacotes de informação
+    (SIP / AIP / DIP), três atores (Producer / Management / Consumer) e seis funções
+    operacionais — todas defensáveis em auditoria, litígio e M&amp;A.
+  </p>
+
+  <div class="oais">
+    <!-- Flow Producer → Archive → Consumer -->
+    <div class="oais-flow">
+      <div class="oais-actor">
+        <div class="lab">Producer</div>
+        <div class="nm">Geólogo · Sondador · Lab</div>
+        <div class="sub">Quem origina os records primários</div>
+      </div>
+      <div class="oais-arrow">→<span class="pkg">SIP</span></div>
+      <div class="oais-arch">
+        <div class="ttl">Archive</div>
+        <div class="nm">OAIS Archive Mineral</div>
+        <div class="sub">6 funções operacionais · custódia formal de longo prazo · pacotes AIP imutáveis e auditáveis</div>
+      </div>
+      <div class="oais-arrow">→<span class="pkg">DIP</span></div>
+      <div class="oais-actor">
+        <div class="lab">Consumer</div>
+        <div class="nm">CP · Auditor · M&amp;A · Regulador</div>
+        <div class="sub">Quem consome para declarar/decidir</div>
+      </div>
+    </div>
+
+    <!-- 6 Functions -->
+    <div class="oais-functions">
+      <div class="oais-fn"><div class="ic">⊕</div><h6>Ingest</h6><p>Recepção do SIP, validação, geração do AIP</p></div>
+      <div class="oais-fn"><div class="ic">⊞</div><h6>Archival Storage</h6><p>Guarda física e lógica do AIP, refresh de mídia</p></div>
+      <div class="oais-fn"><div class="ic">⌬</div><h6>Data Management</h6><p>Catálogos, índices, descritores</p></div>
+      <div class="oais-fn"><div class="ic">⚙</div><h6>Preservation Planning</h6><p>Migração de formato, emulação, decisões de retenção</p></div>
+      <div class="oais-fn"><div class="ic">↗</div><h6>Access</h6><p>Geração e entrega do DIP para a Designated Community</p></div>
+      <div class="oais-fn"><div class="ic">⌘</div><h6>Administration</h6><p>Negociação, políticas, auditoria, controle de configuração</p></div>
+    </div>
+
+    <!-- PDI -->
+    <div class="oais-pdi">
+      <h4>Preservation Description Information (PDI) — o que torna o record defensável no longo prazo</h4>
+      <div class="desc">
+        Cada AIP do arquivo OAIS carrega obrigatoriamente uma PDI. Aplicada a records
+        minerais, ela responde — sem ambiguidade — perguntas que costumam matar uma
+        defesa técnica anos depois.
+      </div>
+      <div class="oais-pdi-grid">
+        <div class="pdi-item"><h5>Reference</h5><p>Identificadores únicos e persistentes do furo, amostra, modelo, declaração (DOI, UUID, ID corporativo)</p></div>
+        <div class="pdi-item"><h5>Provenance</h5><p>Cadeia completa: quem coletou, quem analisou, quem modelou, quem assinou — com data e papel</p></div>
+        <div class="pdi-item"><h5>Context</h5><p>Relação com outros records (campanha exploratória, projeto, ativo, declaração-mãe)</p></div>
+        <div class="pdi-item"><h5>Fixity</h5><p>Hashes (SHA-256), assinaturas digitais, mecanismos de detecção de alteração</p></div>
+        <div class="pdi-item"><h5>Access Rights</h5><p>Quem pode ler, alterar, exportar; restrições de confidencialidade e LGPD</p></div>
+        <div class="pdi-item"><h5>Representation Information</h5><p>Tudo que é necessário para interpretar o objeto digital décadas depois — esquema, software de origem, dicionário de variáveis, formato de coordenada</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AIIM LIFECYCLE ============ -->
+<section class="alt" id="lifecycle">
+  <div class="inner">
+    <div class="section-eyebrow">§ 6 · Ciclo AIIM IIM aplicado a MRMR</div>
+    <h3 class="section-title">Os 6 estágios do framework AIIM mapeados ao fluxo mineral</h3>
+    <p class="section-sub">
+      O framework <strong>Intelligent Information Management</strong> da AIIM é a leitura
+      "operacional" mais difundida no mercado e mapeia naturalmente sobre o OAIS no estágio
+      Preserve e sobre a ISO 15489 nos demais. Aplicado ao fluxo de uma estimativa de recurso,
+      cada estágio se materializa em uma operação concreta da exploração mineral.
+    </p>
+
+    <div class="lifecycle">
+      <div class="stage">
+        <div class="icon">⊕</div>
+        <h5>Capture</h5>
+        <div class="stage-mineral">Sondagem · amostragem · assays</div>
+        <div class="stage-iso">ISO 15489 §7 · OAIS Ingest · Captura de records no momento da transação, com metadado de origem</div>
+      </div>
+      <div class="stage">
+        <div class="icon">⌬</div>
+        <h5>Manage</h5>
+        <div class="stage-mineral">Logging, validação geológica, QA/QC</div>
+        <div class="stage-iso">ISO 15489 §8 · OAIS Data Management · Classificação, controle de versão, atribuição de responsável</div>
+      </div>
+      <div class="stage">
+        <div class="icon">↹</div>
+        <h5>Engage</h5>
+        <div class="stage-mineral">Modelagem · estimativa · revisão por pares</div>
+        <div class="stage-iso">ISO 15489 §8.4 · OAIS Access · Acesso controlado, colaboração rastreada</div>
+      </div>
+      <div class="stage">
+        <div class="icon">⚙</div>
+        <h5>Automate</h5>
+        <div class="stage-mineral">Pipelines QA/QC, alertas de variância</div>
+        <div class="stage-iso">ISO 15489 §8.5 · OAIS Administration · Workflows automatizados de aprovação e disposição</div>
+      </div>
+      <div class="stage">
+        <div class="icon">↗</div>
+        <h5>Deliver</h5>
+        <div class="stage-mineral">MRMR · 20-F · ANM · Data Room</div>
+        <div class="stage-iso">ISO 15489 §8.6 · OAIS Access · Entrega de DIP com proveniência verificável</div>
+      </div>
+      <div class="stage">
+        <div class="icon">⊞</div>
+        <h5>Preserve</h5>
+        <div class="stage-mineral">Arquivo de longuíssimo prazo da campanha exploratória</div>
+        <div class="stage-iso">ISO 14721 (OAIS) — núcleo: Archival Storage + Preservation Planning · 30+ anos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAP ANALYSIS ============ -->
+<section id="gap">
+  <div class="section-eyebrow">§ 7 · Gap Analysis</div>
+  <h3 class="section-title">Onde o CRIRSCO/CBRR é silente — e a convergência cobre</h3>
+  <p class="section-sub">
+    Não se trata de substituir o CRIRSCO/CBRR. Trata-se de <strong>sobrepor</strong> a ele
+    a camada de governança documental e preservação digital que ele assume existir mas
+    nunca prescreve. Os pontos abaixo expõem o vácuo.
+  </p>
+
+  <div class="gap-grid">
+    <div class="gap-col cbrr">
+      <h4>CRIRSCO / CBRR <span class="pill">PRESCREVE</span></h4>
+      <ul>
+        <li>Quem é uma Competent / Qualified Person</li>
+        <li>Categorias: Inferred · Indicated · Measured · Probable · Proved</li>
+        <li>Princípios: Materiality · Transparency · Competence</li>
+        <li>Checklist Tabela 1 (sampling, drilling, QA/QC, modificadores)</li>
+        <li>Modificadores: mining, metallurgical, infrastructure, environmental, legal</li>
+        <li class="gap">Cadeia de custódia digital do dado primário</li>
+        <li class="gap">Retenção e disposição de records</li>
+        <li class="gap">Padrão de metadado interoperável</li>
+        <li class="gap">Preservação digital de longo prazo (formatos, mídia)</li>
+        <li class="gap">Trilha de auditoria de acesso e alteração</li>
+        <li class="gap">Plano de continuidade pós-CP</li>
+        <li class="gap">Modelo conceitual de arquivo defensável</li>
+      </ul>
+    </div>
+
+    <div class="gap-arrow">→</div>
+
+    <div class="gap-col iso">
+      <h4>OAIS + ISO 15489 + AIIM IIM <span class="pill">PREENCHE</span></h4>
+      <ul>
+        <li>Records autênticos, íntegros, confiáveis e usáveis (ISO 15489)</li>
+        <li>Conjunto mínimo de metadado (ISO 23081)</li>
+        <li>Cadeia de custódia documentada do berço ao descarte</li>
+        <li>Disposition schedule formal por categoria</li>
+        <li><strong>Modelo de arquivo OAIS</strong> (SIP/AIP/DIP, 6 funções, PDI completa)</li>
+        <li>Migração de formato e refresh de mídia (preservação ativa)</li>
+        <li>Representation Information para interpretabilidade décadas depois</li>
+        <li>Audit trail de acesso, alteração e exportação</li>
+        <li>Sistema de gestão de records (ISO 30300)</li>
+        <li>Recovery após sinistro (continuidade)</li>
+        <li>Indicadores de desempenho do sistema documental</li>
+        <li>Convergência com CONARQ no setor público brasileiro</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FALHAS HISTORICAS ============ -->
+<section class="dark" id="falhas">
+  <div class="inner">
+    <div class="section-eyebrow">§ 8 · Casos de Falha</div>
+    <h3 class="section-title">Quando o problema mineral nasceu de um problema de record</h3>
+    <p class="section-sub">
+      Casos clássicos da indústria revisitados pela ótica da convergência. Em cada um, uma
+      governança madura — combinando OAIS, ISO 15489 e AIIM — teria, no mínimo, antecipado
+      o sintoma.
+    </p>
+
+    <div class="falhas-grid">
+      <div class="falha">
+        <div class="header"><h5>Bre-X (Busang)</h5><div class="yr">1997</div></div>
+        <div class="what">Salting de amostras de ouro no maior fraude exploratória da história moderna.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Cadeia de custódia das amostras inexistente; nenhum testemunho preservado para
+          checagem independente; metadado de coleta forjado sem detecção. Um arquivo
+          OAIS com Provenance e Fixity apropriados teria forçado duplicidade de custódia
+          e log de manipulação.
+          <span class="norm-tag">OAIS · ISO 15489</span>
+        </div>
+      </div>
+
+      <div class="falha">
+        <div class="header"><h5>Brumadinho (B1)</h5><div class="yr">2019</div></div>
+        <div class="what">Ruptura de barragem; questionamento posterior de declarações de estabilidade.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Investigação pós-evento revelou dificuldade de recuperar versões prévias de DOFs,
+          inspeções e comunicações entre auditores externos e empresa. Records dispersos em
+          e-mails e drives locais — o oposto exato do que ISO 15489 §5.4 prescreve sobre
+          custódia formal.
+          <span class="norm-tag">ISO 15489 · OAIS</span>
+        </div>
+      </div>
+
+      <div class="falha">
+        <div class="header"><h5>Reservas inflacionadas — vários casos</h5><div class="yr">2010-2024</div></div>
+        <div class="what">Vários ativos juniores e seniores sofreram <em>downgrades</em> abruptos pós-CP review.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Quando o novo CP pediu o histórico das premissas (cut-off, recuperação, dilution,
+          preço), os documentos de origem haviam sido perdidos, sobrescritos ou nunca criados.
+          Sem record auditável, não há defesa do número anterior — e o downgrade vira certeza.
+          <span class="norm-tag">ISO 15489 · CRIRSCO</span>
+        </div>
+      </div>
+
+      <div class="falha">
+        <div class="header"><h5>Bento Rodrigues (Mariana)</h5><div class="yr">2015</div></div>
+        <div class="what">Disputas sobre quem sabia o quê e quando sobre risco da barragem de Fundão.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Anos de litígio dependeram de e-discovery sobre comunicações internas. Empresas
+          com governança ISO 15489 + OAIS madura entregam o pacote em horas; sem ela, a
+          exposição é multiplicada por deficiência documental.
+          <span class="norm-tag">ISO 15489 · LGPD</span>
+        </div>
+      </div>
+
+      <div class="falha">
+        <div class="header"><h5>Sucessão de CP em junior listada</h5><div class="yr">recorrente</div></div>
+        <div class="what">CP signatário sai da empresa; novo CP recusa a assinatura sem refazer modelo.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Sem records do raciocínio do CP anterior (premissas, sensibilidades, decisões de
+          domínio), o novo CP não consegue referenciar nem refutar o trabalho prévio —
+          virtualmente refazendo a estimativa. ISO 15489 trata "decisão como record" para
+          evitar exatamente isso.
+          <span class="norm-tag">ISO 15489 · CRIRSCO</span>
+        </div>
+      </div>
+
+      <div class="falha">
+        <div class="header"><h5>Drives legados ilegíveis</h5><div class="yr">recorrente</div></div>
+        <div class="what">Empresas tentam revisitar campanhas exploratórias dos anos 1990-2010 e descobrem que
+        formatos proprietários, mídia degradada e ausência de metadado tornam o acervo inutilizável.</div>
+        <div class="records-issue">
+          <strong>Falha de record</strong>
+          Caso paradigmático que motivou o desenvolvimento do OAIS pelo CCSDS para missões
+          espaciais. Ausência de Preservation Planning, sem migração planejada de formato e
+          sem refresh de mídia. Resultado: refazer sondagem que <em>já existiu</em> —
+          desperdício de capital exploratório e patrimônio cognitivo.
+          <span class="norm-tag">OAIS · ISO 14721</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP DE EVANGELIZACAO ============ -->
+<section id="roadmap">
+  <div class="section-eyebrow">§ 9 · Roadmap de Evangelização</div>
+  <h3 class="section-title">Como conduzir a adequação em 6 etapas</h3>
+  <p class="section-sub">
+    Sequência mínima viável para internalizar a convergência OAIS + ISO 15489 + CRIRSCO/CBRR
+    + AIIM em uma operação de exploração mineral, irradiando depois para reservas, projetos,
+    lavra e investor relations.
+  </p>
+
+  <div class="roadmap">
+    <div class="roadmap-step" data-n="1">
+      <div class="when">Mês 1-2 · Ancoragem executiva</div>
+      <h4>Patrocínio formal: OAIS + ISO 15489 como referências mandatórias</h4>
+      <p>Aprovar formalmente — em colegiado decisório (Comitê de GI, Conselho Técnico ou
+      equivalente) — o framework de convergência como anexo da política de gestão da
+      informação corporativa. Sem ato deliberativo, todo o resto é tese.</p>
+      <div class="deliv">
+        <span>Política GI v2</span><span>Ata de colegiado</span><span>Comunicado interno</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step" data-n="2">
+      <div class="when">Mês 2-4 · Inventário</div>
+      <h4>Mapear records críticos do ciclo MRMR (top-down do declarado ao primário)</h4>
+      <p>Aplicar a pirâmide invertida (§4) a 3-5 ativos representativos. Identificar onde
+      cada record vive, quem é o owner, qual o metadado existente, qual o formato/sistema
+      de origem e quais lacunas frente a OAIS e ISO 15489.</p>
+      <div class="deliv">
+        <span>Inventário records</span><span>Heat map de gaps</span><span>RACI proposto</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step" data-n="3">
+      <div class="when">Mês 4-6 · Padrão mínimo</div>
+      <h4>Definir o conjunto mínimo de metadado e o esqueleto OAIS do arquivo mineral</h4>
+      <p>Concordar — entre exploração, gestão da informação, TI, jurídico — qual é o
+      metadado obrigatório (ISO 23081 + PDI OAIS) para: furo de sondagem, amostra, assay,
+      modelo geológico, modelo de bloco, statement de CP. Definir SIP/AIP/DIP. Sem padrão
+      mínimo acordado, qualquer ferramenta vira mais um silo.</p>
+      <div class="deliv">
+        <span>Catálogo metadado</span><span>Schemas JSON/XSD</span><span>Glossário ontológico</span><span>Spec SIP/AIP/DIP</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step" data-n="4">
+      <div class="when">Mês 6-9 · Piloto rastreável</div>
+      <h4>Executar uma campanha exploratória completa sob a nova governança</h4>
+      <p>Escolher um projeto greenfield/brownfield específico. Desde a primeira coleta até
+      a atualização do MRMR, cada record nasce com metadado completo, custódia clara e é
+      arquivado conforme OAIS. Mede-se tempo de localização, completude e auditabilidade
+      vs. a baseline.</p>
+      <div class="deliv">
+        <span>Caso de uso</span><span>Métricas baseline vs piloto</span><span>Lições aprendidas</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step" data-n="5">
+      <div class="when">Mês 9-12 · Curadoria do legado</div>
+      <h4>Triagem do acervo histórico: preservar, migrar, descartar</h4>
+      <p>Aplicar disposition schedule (ISO 15489 §9.2) e Preservation Planning (OAIS) a
+      drives legados. Decisões formais assinadas pelo colegiado. Migrar o que tem valor
+      comprovado para o ambiente governado; descartar o redundante; preservar o
+      histórico-patrimonial em formato de arquivo de longo prazo.</p>
+      <div class="deliv">
+        <span>Disposition schedule</span><span>Plano migração</span><span>Termos de descarte</span>
+      </div>
+    </div>
+
+    <div class="roadmap-step" data-n="6">
+      <div class="when">Mês 12-18 · Indicadores e auditoria</div>
+      <h4>Operacionalizar KPIs do sistema documental e auditoria interna anual</h4>
+      <p>O colegiado passa a monitorar mensalmente: completude de metadado, tempo de
+      recuperação, % de records sob custódia formal, idade do acervo migrado, incidentes,
+      adequação OAIS. Auditoria interna anual contra ISO 30300.</p>
+      <div class="deliv">
+        <span>Painel KPI</span><span>Plano auditoria</span><span>Relatório anual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RACI ============ -->
+<section class="alt">
+  <div class="inner">
+    <div class="section-eyebrow">§ 10 · RACI de Convergência</div>
+    <h3 class="section-title">Quem responde, quem executa, quem é consultado, quem é informado</h3>
+    <p class="section-sub">
+      Matriz de responsabilidades para os principais entregáveis da convergência. Sem RACI
+      pactuado, a convergência fica órfã entre exploração, gestão da informação, TI e
+      compliance.
+    </p>
+
+    <table class="raci">
+      <thead>
+        <tr>
+          <th>Entregável</th>
+          <th>Colegiado GI</th>
+          <th>Records Mgr</th>
+          <th>Pessoa Qualificada</th>
+          <th>Geo / Reserva</th>
+          <th>TI / Sistemas</th>
+          <th>Compliance / Jurídico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Política de records mineral</td>
+          <td><span class="A">A</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+        </tr>
+        <tr>
+          <td>Padrão de metadado (ISO 23081 + PDI OAIS)</td>
+          <td><span class="I">I</span></td>
+          <td><span class="A">A</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="I">I</span></td>
+        </tr>
+        <tr>
+          <td>Custódia digital da pirâmide MRMR</td>
+          <td><span class="I">I</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="A">A</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="I">I</span></td>
+        </tr>
+        <tr>
+          <td>Disposition schedule + Preservation Planning</td>
+          <td><span class="A">A</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+        </tr>
+        <tr>
+          <td>Statement assinado pelo CP</td>
+          <td><span class="I">I</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="A">A</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="I">I</span></td>
+          <td><span class="C">C</span></td>
+        </tr>
+        <tr>
+          <td>Operação do arquivo OAIS de longo prazo</td>
+          <td><span class="I">I</span></td>
+          <td><span class="A">A</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="I">I</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="C">C</span></td>
+        </tr>
+        <tr>
+          <td>Audit trail e e-discovery</td>
+          <td><span class="I">I</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="I">I</span></td>
+          <td><span class="I">I</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="A">A</span></td>
+        </tr>
+        <tr>
+          <td>KPIs do sistema documental</td>
+          <td><span class="A">A</span></td>
+          <td><span class="R">R</span></td>
+          <td><span class="I">I</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="C">C</span></td>
+          <td><span class="I">I</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="raci-legend">
+      <span><strong>R</strong> · Responsible — executa</span>
+      <span><strong>A</strong> · Accountable — responde pelo entregável</span>
+      <span><strong>C</strong> · Consulted — consultado antes da decisão</span>
+      <span><strong>I</strong> · Informed — informado após</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KPIs ============ -->
+<section class="dark">
+  <div class="inner">
+    <div class="section-eyebrow">§ 11 · Indicadores de Convergência</div>
+    <h3 class="section-title">O que o colegiado de governança passa a monitorar</h3>
+    <p class="section-sub">
+      Painel proposto para acompanhar a maturação da convergência OAIS ↔ ISO 15489 ↔
+      CRIRSCO/CBRR ao longo de 18-36 meses.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="v">95%</div><div class="l">Records MRMR com metadado completo (ISO 23081 + PDI OAIS) — meta ano 2</div></div>
+      <div class="kpi"><div class="v b">&lt;48h</div><div class="l">Tempo médio de recuperação de evidência primária (sondagem → declaração)</div></div>
+      <div class="kpi"><div class="v y">100%</div><div class="l">Statements de CP com cadeia de custódia digital ponta a ponta</div></div>
+      <div class="kpi"><div class="v">3</div><div class="l">Ativos-piloto sob governança convergente até fim do ano 1</div></div>
+      <div class="kpi"><div class="v r">0</div><div class="l">Incidentes de records irrecuperáveis em escopo crítico</div></div>
+      <div class="kpi"><div class="v y">100%</div><div class="l">Acervo legado com decisão formal de disposição até ano 3</div></div>
+      <div class="kpi"><div class="v b">≥ 90%</div><div class="l">Cobertura de auditoria interna ISO 30300 do escopo MRMR</div></div>
+      <div class="kpi"><div class="v">↘</div><div class="l">Tendência de tempo de due diligence em transações M&amp;A vs. baseline</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTHOR / CTA ============ -->
+<section style="padding: 40px 0;">
+  <div class="author-block">
+    <div>
+      <h3>MandingTech · Geociências e Gestão da Informação Mineral</h3>
+      <p>
+        Este position paper é parte de uma série de publicações da MandingTech sobre o
+        amadurecimento da governança documental e da preservação digital aplicada ao ciclo
+        de vida do dado mineral — da sondagem à declaração pública de reservas. Trabalhamos
+        com mineradoras, juniores, fundos e consultorias na adoção integrada de OAIS,
+        ISO 15489, CRIRSCO/CBRR e AIIM IIM como camadas convergentes — não concorrentes —
+        de uma única estratégia defensável.
+      </p>
+      <p>
+        Quer aplicar esse framework ao seu ativo, à sua empresa ou ao seu portfólio de
+        projetos? Entre em contato.
+      </p>
+    </div>
+    <div class="contact-card">
+      <div class="lab">Contato</div>
+      <div class="val">contato@mandingtech.com</div>
+      <div class="lab">Tópicos</div>
+      <div class="val">Records mineral · OAIS · ISO 15489 · MRMR · Preservação digital</div>
+      <div class="lab">Disciplinas</div>
+      <div class="val">Geociências · Gestão da Informação · Compliance</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <strong>MandingTech</strong> — Position paper · Convergência OAIS · ISO 14721:2025 · ISO 15489 · CRIRSCO/CBRR · AIIM IIM · CONARQ<br>
+  <a href="https://www.mandingtech.com">www.mandingtech.com</a> · contato@mandingtech.com
+  <span class="legal">© MandingTech · v2.0 · Maio 2026 · Conteúdo livre para citação com referência à fonte.</span>
+</footer>
+
+</body>
+</html>
